@@ -642,7 +642,10 @@ export class Architecture {
     this.caseT += ((this.caseIndex >= 0 ? 1 : 0) - this.caseT) * (1 - Math.exp(-dt * 5))
     const caseE = easeInOut(this.caseT)
     const fovF = this.fovFor(FINAL_FOV)
-    const halfH = FINAL_D * Math.tan((fovF * Math.PI) / 360)
+    // the opened case sits 30 m in front of the camera, clear of the roof
+    // overhang and the plinth that project past the gallery wall
+    const caseDist = 30
+    const halfH = caseDist * Math.tan((fovF * Math.PI) / 360)
     const settle = easeInOut(smoothstep(0.82, 0.96, u))
     const pa = new Vector3()
     const qa = new Quaternion()
@@ -656,7 +659,7 @@ export class Architecture {
       let sw = lerp(sa.x, r.w, settle)
       let sh = lerp(sa.y, r.h, settle)
       if (this.caseIndex === k || (this.caseIndex < 0 && this.lastCase === k && this.caseT > 0.001)) {
-        p.lerp(new Vector3(0, EYE_Y, WALL_Z + 0.3), caseE)
+        p.lerp(new Vector3(0, EYE_Y, WALL_Z + FINAL_D - caseDist), caseE)
         sw = lerp(sw, halfH * 2 * this.camera.aspect + 0.1, caseE)
         sh = lerp(sh, halfH * 2 + 0.1, caseE)
         m.renderOrder = 5

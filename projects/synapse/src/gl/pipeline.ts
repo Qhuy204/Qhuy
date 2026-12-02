@@ -125,8 +125,7 @@ const FinalShader = {
     void main(){
       vec2 d = vUv - 0.5;
       float r2 = dot(d * vec2(uAspect, 1.0), d * vec2(uAspect, 1.0));
-      vec2 off = d * r2 * 0.006;
-      vec3 c = vec3(texture2D(tDiffuse, vUv + off).r, texture2D(tDiffuse, vUv).g, texture2D(tDiffuse, vUv - off).b);
+      vec3 c = texture2D(tDiffuse, vUv).rgb;
       c *= 1.0 - uVignette * smoothstep(0.15, 0.9, r2);
       float g = hash(vUv * 1024.0 + fract(uTime * 7.13) * 91.7) - 0.5;
       c += g * uGrain;
