@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Truong Quoc Huy · AI Engineer</title>
+    <meta name="description" content="Truong Quoc Huy is an AI engineer in Hanoi building AI agents for ad operations, multimodal analysis systems and computer vision research." />
+    <meta property="og:title" content="Truong Quoc Huy · AI Engineer" />
+    <meta property="og:description" content="AI agents for ad operations, multimodal analysis and computer vision research." />
+    <meta property="og:image" content="/shots/synapse-hero.webp" />
+    <meta name="theme-color" content="#eceef0" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="bar">
+      <a class="bar-name" href="#top">Truong Quoc Huy</a>
+      <nav aria-label="Sections">
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#builds">Web builds</a>
+        <a href="#contact">Contact</a>
+        <a class="bar-cv" href="/TruongQuocHuy_AI_Engineer_CV.pdf" download>CV <span aria-hidden="true">↓</span></a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <p class="eyebrow mono">Truong Quoc Huy · AI Engineer · Hanoi, Vietnam</p>
+        <h1 class="hero-title" id="hero-title">
+          I build <mark class="ann" data-cls="agent" data-label="agent" data-conf="0.97">AI agents</mark> that run
+          <mark class="ann" data-cls="agent" data-label="workflow" data-conf="0.93">ad operations</mark>, and models that find
+          <mark class="ann" data-cls="vision" data-label="drone" data-conf="0.88">small objects</mark> in
+          <mark class="ann" data-cls="vision" data-label="aerial" data-conf="0.91">wide skies</mark>.
+        </h1>
+        <div class="hero-foot">
+          <ul class="legend mono" aria-label="Legend">
+            <li data-cls="agent">Agents &amp; automation</li>
+            <li data-cls="vision">Computer vision &amp; research</li>
+            <li data-cls="web">Web &amp; 3D</li>
+          </ul>
+          <p class="hero-meta">
+            A year of hands-on industry work on agents and marketing automation, and research in a university vision lab.
+            <a class="link" href="#contact">Get in touch</a>
+          </p>
+        </div>
+      </section>
+
+      <section class="section" id="experience" aria-labelledby="h-exp">
+        <h2 class="section-title" id="h-exp">Experience</h2>
+        <ol class="timeline">
+          <li class="job" data-cls="agent">
+            <p class="job-when mono">Mar 2026 – Nov 2026 · Full-time</p>
+            <div>
+              <h3 class="job-role">AI Engineer <span>Binary Bridge Labs</span></h3>
+              <ul class="job-points">
+                <li>Built AI analytics workflows for user acquisition teams that automate performance analysis, cutting daily review time by about 70%.</li>
+                <li>Built multi-step agent workflows with LLMs, tool calling and MCP for KPI analysis, anomaly detection and automated reporting.</li>
+                <li>Designed and built ZooKeeper, an ad operations platform for Meta, Google and TikTok Ads, and Dolphin, a multimodal creative analysis system.</li>
+                <li>Set up backend APIs for a portfolio of AI apps (AI Photo, AI Chat, Interior Design) and a self-hosted text-to-speech server for voice cloning in ad creatives.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="job" data-cls="vision">
+            <p class="job-when mono">Nov 2025 – Feb 2026</p>
+            <div>
+              <h3 class="job-role">AI Engineer Intern <span>VNU AIRC</span></h3>
+              <ul class="job-points">
+                <li>Researched and designed a personalised multimodal RAG system for Vietnamese tourism that combines text and image retrieval for visual question answering.</li>
+                <li>Built the backend end to end: document ingestion, embeddings, vector database and API.</li>
+                <li>Contributed to VietTravelVQA, a dataset of Vietnamese tourism and heritage images with human-verified question–answer pairs.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="job" data-cls="vision">
+            <p class="job-when mono">Sep 2024 – May 2026</p>
+            <div>
+              <h3 class="job-role">AI Researcher Intern <span>Vision and Learning Laboratory</span></h3>
+              <ul class="job-points">
+                <li>Applied computer vision models for object detection, depth estimation, image dehazing and low-light enhancement.</li>
+                <li>Co-authored <em>An Effective Approach for Low-Altitude Aerial Object Detection</em> (Journal of Applied Science and Technology, 2025), which introduced 2,121 annotated images of drones and kites and benchmarked four detectors.</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section class="section" id="projects" aria-labelledby="h-proj">
+        <h2 class="section-title" id="h-proj">Projects</h2>
+        <div class="cards">
+          <article class="card box" data-cls="agent" data-label="zookeeper" data-conf="0.98">
+            <p class="card-meta mono">2026 · Ad operations platform</p>
+            <h3 class="card-title">ZooKeeper</h3>
+            <p>Helps media buying teams launch campaigns, monitor performance and automate operations across Meta, Google and TikTok Ads. Includes Zooly, a chat agent that analyses Meta Ads performance, finds top creatives and prepares campaigns.</p>
+            <ul class="card-points">
+              <li>Streaming agent with tool calling, server-validated previews and explicit approval before batch launches.</li>
+              <li>Next.js dashboard with presets, duplication, scheduled publishing and Drive-to-YouTube media imports.</li>
+              <li>TikTok Smart+ workflow that replaces rejected creatives automatically; scheduled reporting with FastAPI, Celery, Redis and PostgreSQL; MCP tools for change history.</li>
+            </ul>
+            <p class="stack mono">TypeScript · Next.js · Python · FastAPI · Celery · Redis · PostgreSQL · OpenAI · MCP</p>
+            <p class="card-links">
+              <a class="link" href="https://zookeeper.stemlabs.site/" target="_blank" rel="noopener">Open app</a>
+              <a class="link" href="https://youtu.be/RW5cgbqtkfM" target="_blank" rel="noopener">Demo video</a>
+            </p>
+          </article>
+          <article class="card box" data-cls="agent" data-label="dolphin" data-conf="0.96">
+            <p class="card-meta mono">2026 · Multimodal analysis</p>
+            <h3 class="card-title">Dolphin</h3>
+            <p>Analyses mobile app video ads and short-form dramas by combining frames, on-screen text and spoken dialogue to classify content, generate transcripts and write creative insight reports.</p>
+            <ul class="card-points">
+              <li>OpenAI fallback for Gemini with per-video tracking of model usage, tokens and cost.</li>
+              <li>Async APIs for transcription, Vietnamese translation and separate spoken and on-screen language detection.</li>
+              <li>Drama genre and trope classifier; spoken-language detection that streams only the opening audio from the CDN.</li>
+            </ul>
+            <p class="stack mono">Python · Flask · JavaScript · SQLite · OpenAI · Docker Compose</p>
+            <p class="card-links">
+              <a class="link" href="https://youtu.be/ZSWOuYH0OdI" target="_blank" rel="noopener">Demo video</a>
+            </p>
+          </article>
+          <article class="card box" data-cls="vision" data-label="dataset" data-conf="0.94">
+            <p class="card-meta mono">VNU AIRC · Dataset</p>
+            <h3 class="card-title">VietTravelVQA</h3>
+            <p>A visual question answering dataset pairing thousands of images of Vietnamese tourism and cultural heritage with human-verified Vietnamese question–answer pairs, for training and evaluating vision-language models.</p>
+            <p class="card-links">
+              <a class="link" href="https://data.mendeley.com/datasets/fvxtpnh8mh/1" target="_blank" rel="noopener">View dataset</a>
+            </p>
+          </article>
+          <article class="card box" data-cls="vision" data-label="paper" data-conf="0.92">
+            <p class="card-meta mono">2025 · Journal paper</p>
+            <h3 class="card-title">Low-altitude aerial object detection</h3>
+            <p>A study introducing 2,121 annotated images of drones and kites and benchmarking four object detection models on them. Published in the Journal of Applied Science and Technology.</p>
+            <p class="card-links">
+              <a class="link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=vi&amp;user=mKvYyq0AAAAJ&amp;citation_for_view=mKvYyq0AAAAJ:roLk4NBRz8UC" target="_blank" rel="noopener">Google Scholar</a>
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="builds" aria-labelledby="h-builds">
+        <div class="section-head">
+          <h2 class="section-title" id="h-builds">Web builds</h2>
+          <p class="section-note">Two concept websites for fictional brands, built with AI-assisted development. Both are live.</p>
+        </div>
+        <div class="builds">
+          <article class="build box" data-cls="web" data-label="webgl" data-conf="0.99">
+            <a class="build-media" href="https://synapse-qhuy204.vercel.app/" target="_blank" rel="noopener" aria-label="Open Synapse live site">
+              <img src="/shots/synapse-hero.webp" alt="Synapse home screen: a liquid chrome surface behind the giant word SYNAPSE" loading="lazy" width="1440" height="900" />
+              <img class="alt" src="/shots/synapse-works.webp" alt="" loading="lazy" width="1440" height="900" />
+            </a>
+            <div class="build-body">
+              <p class="card-meta mono">Immersive WebGL experience</p>
+              <h3 class="card-title">Synapse</h3>
+              <p>A five-chapter scroll experience for an experimental studio: a liquid-chrome membrane you can pull, a refraction field driven by the cursor, architecture that folds into the portfolio grid, and a 4D surface you rotate by dragging. Every visual and sound is generated in code.</p>
+              <p class="stack mono">TypeScript · three.js · custom GLSL · Web Audio API · Vite</p>
+              <p class="card-links"><a class="link" href="https://synapse-qhuy204.vercel.app/" target="_blank" rel="noopener">Open live site</a></p>
+            </div>
+          </article>
+          <article class="build box" data-cls="web" data-label="nextjs" data-conf="0.97">
+            <a class="build-media" href="https://atlas-qhuy204.vercel.app/" target="_blank" rel="noopener" aria-label="Open Atlas live site">
+              <img src="/shots/atlas-hero.webp" alt="Atlas home page: a night-time 3D city with the headline The living twin for every city" loading="lazy" width="1440" height="900" />
+              <img class="alt" src="/shots/atlas-funding.webp" alt="" loading="lazy" width="1440" height="900" />
+            </a>
+            <div class="build-body">
+              <p class="card-meta mono">Corporate website · 18 pages</p>
+              <h3 class="card-title">Atlas</h3>
+              <p>A full company site for a fictional urban digital-twin firm, with interactive funding tools (self-assessment, match calculator, use-case matrix) and every 3D city image and video rendered procedurally in Blender.</p>
+              <p class="stack mono">Next.js · React · Tailwind CSS · TypeScript · Blender (Python)</p>
+              <p class="card-links"><a class="link" href="https://atlas-qhuy204.vercel.app/" target="_blank" rel="noopener">Open live site</a></p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section two-col" aria-labelledby="h-skills">
+        <div>
+          <h2 class="section-title" id="h-skills">Skills</h2>
+          <dl class="skills">
+            <dt class="mono">AI &amp; automation</dt>
+            <dd>LLMs, RAG, LangGraph, AI agents, prompt engineering, tool calling, MCP</dd>
+            <dt class="mono">Backend &amp; data</dt>
+            <dd>Python, FastAPI, RESTful APIs, SQL Server, PostgreSQL, Firebase</dd>
+            <dt class="mono">Android</dt>
+            <dd>Kotlin, Jetpack Compose, Android SDK, Coroutines, TensorFlow Lite</dd>
+            <dt class="mono">Infrastructure</dt>
+            <dd>Modular architecture, Docker, Git</dd>
+            <dt class="mono">Languages</dt>
+            <dd>Vietnamese (native), English</dd>
+          </dl>
+        </div>
+        <div>
+          <h2 class="section-title">Education</h2>
+          <div class="edu">
+            <p class="card-meta mono">2022 – 2026</p>
+            <h3 class="card-title">Hung Yen University of Technology and Education</h3>
+            <p>Bachelor of Engineering in Computer Science. Graduated with an Excellent classification, GPA 3.65 / 4.0.</p>
+            <p class="card-meta mono award">Award</p>
+            <p>Second Prize, university-level Scientific Research Competition.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="contact" id="contact" aria-labelledby="h-contact">
+        <p class="eyebrow mono">Contact</p>
+        <h2 class="contact-title" id="h-contact">
+          <a class="ann-link" href="mailto:truongquochuy234@gmail.com">truongquochuy234@gmail.com</a>
+        </h2>
+        <ul class="contact-links">
+          <li><a class="link" href="/TruongQuocHuy_AI_Engineer_CV.pdf" download>Download CV (PDF)</a></li>
+          <li><a class="link" href="https://github.com/Qhuy204" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a class="link" href="https://scholar.google.com/citations?user=mKvYyq0AAAAJ" target="_blank" rel="noopener">Google Scholar</a></li>
+        </ul>
+        <p class="foot mono">© 2026 Truong Quoc Huy · Cau Giay, Hanoi</p>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
