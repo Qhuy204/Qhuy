@@ -12,7 +12,8 @@ export type AudioState = {
   deform: number
   scrollVel: number
   prog2: number
-  config3: number
+  archU: number
+  archMotion: number
   beyondXW: number
   beyondYW: number
   beyondEnergy: number
@@ -31,10 +32,8 @@ export class Sound {
   private chordOsc: OscillatorNode[] = []
   private chordFilter!: BiquadFilterNode
   private sub!: GainNode
-  private nextBeat = 0
-  private beat = 0
 
-  private state: AudioState | null = null
+
   private chordIndex = 0
 
   private init() {
@@ -133,7 +132,7 @@ export class Sound {
     })
     this.layers[3].gain.value = 1
 
-    window.setInterval(() => this.schedule(), 30)
+    this.initArch()
   }
 
   private osc(type: OscillatorType, f: number) {
@@ -171,60 +170,110 @@ export class Sound {
     return b
   }
 
-  // 03 architectural pulses: low thumps and spatial ticks, scheduled ahead
-  private schedule() {
-    const ctx = this.ctx
-    const st = this.state
-    if (!ctx || !st || !this.enabled) return
-    const w = st.weights[2]
-    const spb = 60 / 92 / 2
-    if (this.nextBeat < ctx.currentTime) this.nextBeat = ctx.currentTime + 0.05
-    while (this.nextBeat < ctx.currentTime + 0.12) {
-      const t = this.nextBeat
-      if (w > 0.02) {
-        const step = this.beat % 8
-        if (step === 0 || step === 3 || (step === 6 && st.config3 > 1)) this.thump(t, w, step === 3 ? 0.6 : -0.6)
-        if (step % 2 === 1) this.tick(t, w * 0.5, Math.sin(this.beat * 1.7) * 0.9, 3600 + st.config3 * 900)
-      }
-      this.beat++
-      this.nextBeat += spb
-    }
+  // 03 architecture: concrete resonance, rumble while modules move,
+  // metal friction, locks when a module seats, harmonic build to the paradox
+  private archRumble!: GainNode
+  private archFriction!: GainNode
+  private archHarm!: GainNode
+  private archPans: StereoPannerNode[] = []
+  private initArch() {
+    const ctx = this.ctx!
+    const out = this.layers[2]
+    const res = ctx.createBiquadFilter()
+    res.type = 'lowpass'
+    res.frequency.value = 320
+    const resG = ctx.createGain()
+    resG.gain.value = 0.32
+    ;[36.71, 55, 73.42].forEach((f, i) => {
+      const g = ctx.createGain()
+      g.gain.value = 0.5 / (i + 1)
+      this.osc(i ? 'triangle' : 'sine', f).connect(g).connect(res)
+    })
+    res.connect(resG).connect(out)
+    const noise = ctx.createBufferSource()
+    noise.buffer = this.pink(5)
+    noise.loop = true
+    noise.start()
+    const lp = ctx.createBiquadFilter()
+    lp.type = 'lowpass'
+    lp.frequency.value = 170
+    lp.Q.value = 1.4
+    this.archRumble = ctx.createGain()
+    this.archRumble.gain.value = 0
+    noise.connect(lp).connect(this.archRumble).connect(out)
+    const bp = ctx.createBiquadFilter()
+    bp.type = 'bandpass'
+    bp.frequency.value = 1850
+    bp.Q.value = 22
+    this.archFriction = ctx.createGain()
+    this.archFriction.gain.value = 0
+    const fp = ctx.createStereoPanner()
+    const lfo = this.osc('sine', 0.11)
+    const lg = ctx.createGain()
+    lg.gain.value = 0.6
+    lfo.connect(lg).connect(fp.pan)
+    noise.connect(bp).connect(this.archFriction).connect(fp).connect(out)
+    this.archHarm = ctx.createGain()
+    this.archHarm.gain.value = 0
+    this.archHarm.connect(out)
+    ;[146.83, 220, 293.66, 440, 587.33].forEach((f, i) => {
+      const g = ctx.createGain()
+      g.gain.value = 0.05 / (1 + i * 0.5)
+      const pan = ctx.createStereoPanner()
+      this.archPans.push(pan)
+      const o = this.osc('sine', f)
+      o.detune.value = (i - 2) * 2
+      o.connect(g).connect(pan).connect(this.archHarm)
+    })
   }
 
-  private thump(t: number, amp: number, panV: number) {
-    const ctx = this.ctx!
+  lock(panV: number) {
+    const ctx = this.ctx
+    if (!ctx || !this.enabled) return
+    const t = ctx.currentTime
+    const p = ctx.createStereoPanner()
+    p.pan.value = clampPan(panV)
+    p.connect(this.layers[2])
     const o = ctx.createOscillator()
-    o.frequency.setValueAtTime(90, t)
-    o.frequency.exponentialRampToValueAtTime(46, t + 0.18)
+    o.frequency.setValueAtTime(78, t)
+    o.frequency.exponentialRampToValueAtTime(42, t + 0.22)
     const g = ctx.createGain()
     g.gain.setValueAtTime(0.0001, t)
-    g.gain.exponentialRampToValueAtTime(0.32 * amp, t + 0.01)
-    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.45)
-    const p = ctx.createStereoPanner()
-    p.pan.value = panV
-    o.connect(g).connect(p).connect(this.layers[2])
+    g.gain.exponentialRampToValueAtTime(0.4, t + 0.012)
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.6)
+    o.connect(g).connect(p)
     o.start(t)
-    o.stop(t + 0.5)
-  }
-
-  private tick(t: number, amp: number, panV: number, freq: number) {
-    const ctx = this.ctx!
+    o.stop(t + 0.7)
     const src = ctx.createBufferSource()
-    const len = Math.floor(ctx.sampleRate * 0.04)
+    const len = Math.floor(ctx.sampleRate * 0.06)
     const buf = ctx.createBuffer(1, len, ctx.sampleRate)
     const d = buf.getChannelData(0)
-    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 6)
+    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 5)
     src.buffer = buf
     const f = ctx.createBiquadFilter()
-    f.type = 'bandpass'
-    f.frequency.value = freq
-    f.Q.value = 14
-    const g = ctx.createGain()
-    g.gain.value = 0.5 * amp
-    const p = ctx.createStereoPanner()
-    p.pan.value = panV
-    src.connect(f).connect(g).connect(p).connect(this.layers[2])
+    f.type = 'lowpass'
+    f.frequency.value = 1400
+    const cg = ctx.createGain()
+    cg.gain.value = 0.22
+    src.connect(f).connect(cg).connect(p)
     src.start(t)
+  }
+
+  resolve() {
+    const ctx = this.ctx
+    if (!ctx || !this.enabled) return
+    const t = ctx.currentTime
+    ;[293.66, 440, 587.33, 739.99, 880].forEach((fr, i) => {
+      const o = ctx.createOscillator()
+      o.frequency.value = fr
+      const g = ctx.createGain()
+      g.gain.setValueAtTime(0.0001, t)
+      g.gain.exponentialRampToValueAtTime(0.045 / (1 + i * 0.4), t + 0.04 + i * 0.03)
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 4.5)
+      o.connect(g).connect(this.layers[2])
+      o.start(t)
+      o.stop(t + 4.6)
+    })
   }
 
   // 04 interface: glass tones, one pitch identity per project
@@ -265,7 +314,7 @@ export class Sound {
   }
 
   update(s: AudioState) {
-    this.state = s
+
     const ctx = this.ctx
     if (!ctx || !this.enabled) return
     const t = ctx.currentTime
@@ -279,5 +328,19 @@ export class Sound {
     this.padFilter.frequency.setTargetAtTime(400 + s.prog2 * 1800, t, 0.3)
     this.chordFilter.frequency.setTargetAtTime(700 + s.beyondEnergy * 3500, t, 0.2)
     this.chordOsc.forEach((o, i) => o.detune.setTargetAtTime(Math.sin(s.beyondXW + i) * 12 + s.beyondYW * 4 * (i - 1.5), t, 0.3))
+    const u = s.archU
+    const tension = smoothstep(0.15, 0.22, u) * (1 - smoothstep(0.6, 0.7, u))
+    this.archRumble.gain.setTargetAtTime(Math.min(0.9, s.archMotion * 1.6) + tension * 0.04, t, 0.08)
+    this.archFriction.gain.setTargetAtTime(Math.min(0.12, s.archMotion * 0.25), t, 0.08)
+    const harm = smoothstep(0.36, 0.5, u) * (1 - smoothstep(0.78, 0.95, u))
+    this.archHarm.gain.setTargetAtTime(harm * 0.9, t, 0.4)
+    const width = smoothstep(0.6, 0.8, u)
+    this.archPans.forEach((pn, i) => pn.pan.setTargetAtTime(((i / 4) * 2 - 1) * (0.15 + 0.75 * width), t, 0.4))
   }
+}
+
+const clampPan = (v: number) => Math.max(-1, Math.min(1, v))
+function smoothstep(a: number, b: number, v: number) {
+  const x = Math.max(0, Math.min(1, (v - a) / (b - a)))
+  return x * x * (3 - 2 * x)
 }

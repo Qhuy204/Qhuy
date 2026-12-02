@@ -24,6 +24,7 @@ const [w, h] = size.split('x').map(Number)
     await page.evaluate((y) => scrollTo(0, y), y)
     await page.waitForTimeout(1600)
     if (extra.includes('press')) { await page.mouse.move(w * 0.55, h * 0.45); await page.mouse.down(); await page.waitForTimeout(700) }
+    if (extra.includes('peek')) { await page.mouse.move(w * 0.5, h * 0.5); await page.waitForTimeout(200); await page.mouse.move(w * 0.98, h * 0.3, { steps: 6 }); await page.waitForTimeout(1600) }
     if (extra.includes('lens')) { await page.mouse.move(w * 0.3, h * 0.5); await page.waitForTimeout(300); await page.mouse.move(w * 0.45, h * 0.45, { steps: 8 }); await page.waitForTimeout(400) }
     const file = `_qa/out/${name}_${spec.replace(':', '-')}.png`
     await page.screenshot({ path: file })

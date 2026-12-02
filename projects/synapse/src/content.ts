@@ -40,32 +40,32 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
-    slug: 'chromatic',
-    title: 'CHROMATIC',
-    category: 'Interactive Art Installation',
+    slug: 'meridian',
+    title: 'MERIDIAN',
+    category: 'Light Installation',
     year: '2026',
-    lede: 'One white light, split by computational materials into spectra that visitors bend with their bodies.',
+    lede: 'A single line of light crosses a fluted concrete wall once an hour. The room becomes a clock you read with your body.',
     sections: [
       {
         heading: 'Premise',
-        body: 'CHROMATIC is a dark room with a single beam of white light and a field of suspended membranes. Each membrane is a simulated thin film whose thickness changes in real time. The colour you see depends on where you stand, so two people side by side never see the same room.',
+        body: 'MERIDIAN is a long, dark gallery with one wall cast in vertical concrete flutes. A laser-thin line of warm light travels slowly across it from end to end. Nothing else moves. Visitors start to walk with the line and stand where it is about to arrive.',
       },
       {
         heading: 'Material',
-        body: 'Inside the room, the work uses dichroic glass, coated polymer sheets and projected interference patterns. Its digital twin uses a physically based thin-film model running on the GPU, with wavelength-dependent refraction to split the beam into a measured spectrum rather than a painted gradient.',
+        body: 'The light is a projected blade only a few millimetres wide, mounted on a silent track overhead. Because it rakes across the flutes, each rib catches it on one side only, so the wall reads as a field of soft half-lit columns around a single bright meridian. A polished floor carries its reflection.',
       },
       {
         heading: 'Interaction',
-        body: 'Depth sensors track the positions of visitors and use them to change film thickness and the angle of the beam. Slow movement shifts colour gradually across the room. Quick gestures send interference fringes rippling through every membrane. The sound score is generated from the same spectral data, so the hue you see and the pitch you hear always match.',
+        body: 'The line never waits for anyone. Overhead sensors only adjust its brightness: it grows warmer and stronger when a crowd gathers, and fades almost to nothing when the room is empty. The sound score is a single sustained tone whose pitch follows the position of the line.',
       },
       {
         heading: 'Outcome',
-        body: 'Proposed for a 14-metre gallery, the installation is designed to run unattended through a full season, with a browser edition that turns a phone camera into a pocket spectrometer.',
+        body: 'The proposal pairs a 40-metre room with a precast wall system and a real-time model used to tune the angle of the light against the fluting. A web edition turns the same raking line into a slow, ambient screensaver.',
       },
     ],
     facts: [
-      ['Discipline', 'Installation, real-time rendering, sound'],
-      ['Format', 'Physical room and browser edition'],
+      ['Discipline', 'Installation, lighting, real-time simulation'],
+      ['Format', 'Gallery room and web edition'],
       ['Status', 'Fictional concept project'],
     ],
   },
@@ -102,4 +102,3 @@ export const PROJECTS: Project[] = [
 ]
 
 export const CHAPTERS = ['Perception', 'Distortion', 'Dimensions', 'Selected Works', 'Beyond']
-export const CONFIGS = ['Interlock', 'Fold', 'Impossible']

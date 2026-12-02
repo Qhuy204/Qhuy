@@ -7,7 +7,7 @@ const W = 1440, H = 900
   const errors = []
   page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') errors.push(m.text()) })
   page.on('pageerror', (e) => errors.push('pageerror: ' + e.message))
-  await page.goto('http://127.0.0.1:5180/')
+  await page.goto(process.env.URL || 'http://127.0.0.1:5180/')
   await page.waitForSelector('#loader.done', { state: 'attached', timeout: 60000 })
   await page.waitForTimeout(4800)
   const shot = (n) => page.screenshot({ path: `_qa/out/i_${n}.png` })

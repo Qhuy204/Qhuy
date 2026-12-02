@@ -3,7 +3,7 @@ const { chromium } = require('F:/3Ddrive/igloo-clone/_shots/node_modules/playwri
   const b = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: false, args: ['--use-angle=d3d11', '--ignore-gpu-blocklist'] })
   const ctx = await b.newContext({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 2 })
   const p = await ctx.newPage()
-  await p.goto('http://127.0.0.1:5180/')
+  await p.goto(process.env.URL || 'http://127.0.0.1:5180/')
   await p.waitForSelector('#loader.done', { state: 'attached', timeout: 60000 })
   await p.waitForTimeout(4000)
   const out = []

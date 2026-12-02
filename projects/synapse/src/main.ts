@@ -10,7 +10,7 @@ import { Distortion } from './chapters/distortion'
 import { Architecture } from './chapters/architecture'
 import { Beyond, FORMS } from './chapters/beyond'
 import { Sound } from './audio'
-import { CHAPTERS, CONFIGS, PROJECTS } from './content'
+import { CHAPTERS, PROJECTS } from './content'
 import { clamp, damp, easeInOut, easeOut, smoothstep } from './util'
 
 const $ = <T extends HTMLElement = HTMLElement>(s: string) => document.querySelector(s) as T
@@ -192,6 +192,8 @@ function boot() {
     soundBtn.setAttribute('aria-pressed', String(on))
     soundBtn.querySelector('.sound-label')!.textContent = on ? 'Sound on' : 'Sound off'
   })
+  arch.onLock = (pan) => sound.lock(pan)
+  arch.onResolve = () => sound.resolve()
   beyond.onMode = (i) => {
     $('#form-index').textContent = String(i + 1).padStart(2, '0')
     $('#form-name').textContent = FORMS[i]
@@ -203,6 +205,8 @@ function boot() {
   let ui = 0
   let p4 = 0
   let dragging = false
+  let touchPeek = false
+  let touchX = 0
   let dragMoved = 0
   let lastX = 0
   let lastY = 0
@@ -212,6 +216,8 @@ function boot() {
     const nx = (e.clientX / vw) * 2 - 1
     const ny = -(e.clientY / vh) * 2 + 1
     perception.ptrNdc.set(nx, ny)
+    if (e.pointerType !== 'touch') arch.pointer.set(nx, ny)
+    else if (touchPeek) arch.pointer.set(clamp((e.clientX - touchX) / (vw * 0.35), -1, 1), 0)
     distortion.pointer(nx, ny)
     ptrUv.x = e.clientX / vw
     ptrUv.y = 1 - e.clientY / vh
@@ -227,6 +233,10 @@ function boot() {
   addEventListener('pointerdown', (e) => {
     if (interactive(e.target) || caseIdx >= 0) return
     if (ui === 0) perception.press = true
+    if (ui === 2 && e.pointerType === 'touch') {
+      touchPeek = true
+      touchX = e.clientX
+    }
     if (ui === 4 && p4 < 0.7) {
       dragging = true
       dragMoved = 0
@@ -236,6 +246,8 @@ function boot() {
   })
   const release = (click: boolean) => {
     perception.press = false
+    if (touchPeek) arch.pointer.set(0, 0)
+    touchPeek = false
     if (dragging && click && dragMoved < 6) beyond.nextMode()
     dragging = false
   }
@@ -270,7 +282,10 @@ function boot() {
   const trans = (i: number, y: number) => (i >= 4 ? 0 : clamp((y - (tops[i + 1] - vh)) / vh, 0, 1))
 
   let lastDistLabel = ''
-  let lastConfig = -1
+  let lastDimStage = -2
+  const dimLines = $$('.dim-line')
+  const dimHint = $('.dim-hint')
+  const dimBody = $('.dim-body')
 
   function frame(now: number) {
     requestAnimationFrame(frame)
@@ -346,24 +361,22 @@ function boot() {
       distortion.update(dt, time)
       pipe.draw(distortion.scene, distortion.camera, pipe.rtA)
       if (T > 0) {
-        arch.phase = 0
+        arch.u = 0
         arch.reveal = 0
-        arch.update(dt, time, vw < vh)
+        arch.update(dt, time)
         pipe.draw(arch.scene, arch.camera, pipe.rtB)
         u.uType.value = Blend.Refract
         u.uMix.value = easeInOut(T)
       }
     } else if (cur === 2 || cur === 3) {
       if (cur === 2) {
-        const x = st.p[2] * 2
-        const seg = Math.min(1, Math.floor(x))
-        arch.phase = seg + smoothstep(0.3, 0.85, x - seg) + smoothstep(0.08, 0.92, T)
-        arch.reveal = 0
+        arch.u = st.p[2] * 0.8 + T * 0.2
+        arch.reveal = smoothstep(0.84, 0.95, arch.u)
       } else {
-        arch.phase = 3
-        arch.reveal = smoothstep(0, 0.22, st.p[3])
+        arch.u = 1
+        arch.reveal = 1
       }
-      arch.update(dt, time, vw < vh)
+      arch.update(dt, time)
       pipe.draw(arch.scene, arch.camera, pipe.rtA)
       if (cur === 3 && T > 0) {
         beyond.prog = 0
@@ -399,7 +412,8 @@ function boot() {
       deform: perception.intensity * weights[0],
       scrollVel,
       prog2: st.p[1],
-      config3: Math.round(arch.phase),
+      archU: cur === 2 || (cur === 1 && T > 0) ? arch.u : cur === 3 ? 1 : 0,
+      archMotion: arch.motion * (weights[2] + weights[3] * 0.3),
       beyondXW: beyond.xw,
       beyondYW: beyond.yw,
       beyondEnergy: beyond.energy,
@@ -426,11 +440,14 @@ function boot() {
       $('#dist-state').textContent = dl
       lastDistLabel = dl
     }
-    const cfg = Math.min(2, Math.round(Math.min(arch.phase, 2)))
-    if (cfg !== lastConfig) {
-      $('#dim-config').textContent = `${'ABC'[cfg]} · ${CONFIGS[cfg]}`
-      lastConfig = cfg
+    const du = arch.u
+    const dimStage = du < 0.15 ? 0 : du < 0.35 ? 1 : du < 0.6 ? 2 : du < 0.8 ? 3 : -1
+    if (dimStage !== lastDimStage) {
+      dimLines.forEach((el, i) => el.classList.toggle('on', i === dimStage))
+      dimBody.classList.toggle('on', dimStage === 0)
+      lastDimStage = dimStage
     }
+    dimHint.classList.toggle('on', ui === 2 && du > 0.46 && du < 0.6)
     const p = st.p[4]
     const stage = p < 0.7 ? 0 : p < 0.9 ? 1 : 2
     byStages.forEach((el, i) => el.classList.toggle('on', i === stage && ui === 4))
