@@ -22,6 +22,7 @@
         <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
         <span class="sound-label">Sound off</span>
       </button>
+      <button class="top-link" id="about-open" type="button">About</button>
       <a class="top-link" href="#ch-beyond" data-goto="contact">Contact</a>
     </header>
 
@@ -91,6 +92,7 @@
             <dl><dt class="mono">Studio</dt><dd>Distributed. Working with teams in any time zone.</dd></dl>
             <dl><dt class="mono">Elsewhere</dt><dd>@synapse.studio on Instagram, Vimeo and Are.na</dd></dl>
             <dl><dt class="mono">Note</dt><dd>Synapse is a fictional studio. This site is a concept portfolio.</dd></dl>
+            <dl><dt class="mono">Making of</dt><dd><button type="button" class="about-link" id="about-open-2">Behind the experience — how this site is built.</button></dd></dl>
           </div>
         </div>
         <div class="by-c">
@@ -109,6 +111,42 @@
         <dl class="case-facts" id="case-facts"></dl>
         <div class="case-body" id="case-body"></div>
         <button type="button" class="btn case-next" id="case-next"></button>
+      </div>
+    </div>
+
+    <div class="case about" id="about" role="dialog" aria-modal="true" aria-labelledby="about-title" hidden>
+      <div class="case-panel about-panel">
+        <button type="button" class="case-close mono" id="about-close">Close <span aria-hidden="true">×</span></button>
+        <p class="mono case-cat">Behind the experience</p>
+        <h2 class="display case-title" id="about-title">The making of Synapse</h2>
+        <p class="case-lede">Synapse is a concept portfolio: a fictional studio wrapped around a very real engineering exercise. Five chapters of procedural WebGL — no imported models, textures, video or audio samples.</p>
+        <dl class="case-facts">
+          <dt>Author</dt><dd>Trương Quốc Huy</dd>
+          <dt>Role</dt><dd>Design, creative direction, engineering</dd>
+          <dt>Stack</dt><dd>TypeScript · three.js · GLSL · Web Audio API · Vite</dd>
+          <dt>Repository</dt><dd><a href="https://github.com/Qhuy204/Qhuy/tree/main/projects/synapse" target="_blank" rel="noreferrer">github.com/Qhuy204/Qhuy</a></dd>
+          <dt>Portfolio</dt><dd><a href="https://qhuy204.vercel.app" target="_blank" rel="noreferrer">qhuy204.vercel.app</a></dd>
+          <dt>Contact</dt><dd><a href="mailto:truongquochuy234@gmail.com">truongquochuy234@gmail.com</a></dd>
+          <dt>Process</dt><dd>Built with AI-assisted development</dd>
+        </dl>
+        <div class="case-body">
+          <h3>01 · Perception — liquid metal as a spring problem</h3>
+          <p>The opening membrane is one continuous parametric surface, never assembled from pieces. Simplex-noise cavities move through it while a thin-film interference shader iridesces against an analytic studio environment. Pressing the surface injects a damped spring into the vertex field, so the membrane overshoots and settles when released — the same spring drives the audio drone's filter.</p>
+          <h3>02 · Distortion — refraction as a height field</h3>
+          <p>The lens is a procedural height field whose gradient bends a line composition drawn analytically in the fragment shader. Refraction intensity is driven by scroll, not camera position, and the cursor behaves as a small gravitational lens. Fresnel reflection and dispersion are computed per pixel; the typography is a texture refracted by the same field.</p>
+          <h3>03 · Dimensions — the monument that folds</h3>
+          <p>One continuous brutalist mass: every stair, wall and platform is part of the same hollow block. Transformations are deterministic keyframed poses interpolated as quaternions — nothing accumulates, so reverse scrolling is bit-exact. Stair treads are instanced and telescope out of the walls. The Penrose loop's final flight is positioned along the hero camera's ray every frame, so the impossible closure only exists from one viewpoint — moving the pointer steps outside the illusion and reveals the construction.</p>
+          <h3>04 · Selected works — the DOM, measured in metres</h3>
+          <p>The three project visuals are procedural shaders on planes embedded in the monument's bays. Each frame the DOM layout rectangles are projected back into world units, so when the architecture settles it lands pixel-exact on the editorial grid. Opening a case study pulls the plane thirty metres toward the camera, clear of the building.</p>
+          <h3>05 · Beyond — a 4D surface you can rotate</h3>
+          <p>A Clifford torus and three Lawson surfaces parametrised in S³, rotated through the xw and yw planes by dragging, and stereographically projected into 3D inside the vertex shader. The chrome finish reuses chapter one's thin-film environment, closing the material loop of the film.</p>
+          <h3>Sound — a score with no samples</h3>
+          <p>A procedural Web Audio graph: per-chapter layers crossfaded through gain stages, filtered noise tied to scroll velocity, mechanical lock transients triggered when pose keyframes complete, and a final drone detuned by the 4D rotation angles. Muted until the listener opts in.</p>
+          <h3>Pipeline &amp; performance</h3>
+          <p>Every scene renders into half-float MSAA targets and is composited through custom transition passes — aperture, refraction warp, circular inversion — then bloom, ACES tone mapping and grain. Resolution scales adaptively to hold frame rate; the whole film runs at the display's refresh cap on a mid-range GPU.</p>
+          <h3>Colophon</h3>
+          <p>Type set in Syne, Instrument Sans and Geist Mono, all open licences. PARALLAX, MERIDIAN and FORM / ZERO are fictional concept projects; the studio, contact address and social handles are part of the fiction. The engineering described above is not.</p>
+        </div>
       </div>
     </div>
 

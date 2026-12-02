@@ -165,6 +165,36 @@ function boot() {
     if (e.target === caseEl) closeCase()
   })
 
+  // ---------- about / behind the experience ----------
+  const aboutEl = $('#about')
+  let aboutOpen = false
+  function openAbout() {
+    if (aboutOpen) return
+    if (caseIdx >= 0) closeCase(false)
+    lastFocus = document.activeElement as HTMLElement
+    aboutOpen = true
+    aboutEl.hidden = false
+    html.classList.add('locked')
+    requestAnimationFrame(() => aboutEl.classList.add('open'))
+    setTimeout(() => $('#about-close').focus({ preventScroll: true }), 50)
+  }
+  function closeAbout(restore = true) {
+    if (!aboutOpen) return
+    aboutOpen = false
+    aboutEl.classList.remove('open')
+    html.classList.remove('locked')
+    setTimeout(() => {
+      if (!aboutOpen) aboutEl.hidden = true
+    }, 900)
+    if (restore) lastFocus?.focus({ preventScroll: true })
+  }
+  $('#about-open').addEventListener('click', openAbout)
+  $('#about-open-2')?.addEventListener('click', openAbout)
+  $('#about-close').addEventListener('click', () => closeAbout())
+  aboutEl.addEventListener('click', (e) => {
+    if (e.target === aboutEl) closeAbout()
+  })
+
   // ---------- navigation ----------
   const gotoChapter = (key: string) => {
     if (caseIdx >= 0) closeCase(false)
@@ -254,7 +284,10 @@ function boot() {
   addEventListener('pointerup', () => release(true))
   addEventListener('pointercancel', () => release(false))
   addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeCase()
+    if (e.key === 'Escape') {
+      closeCase()
+      closeAbout()
+    }
     if (ui === 4 && !(e.target instanceof HTMLInputElement)) {
       const k: Record<string, [number, number]> = { ArrowLeft: [-40, 0], ArrowRight: [40, 0], ArrowUp: [0, -40], ArrowDown: [0, 40] }
       if (e.shiftKey && k[e.key]) {

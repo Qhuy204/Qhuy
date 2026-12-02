@@ -12,6 +12,7 @@ Immersive five-chapter WebGL site (Vite + TypeScript + three.js). Fictional stud
 - `node _qa/interact.cjs` — press/hold, lens, works hover, case study open/close, 4D drag/mode, sound, rail nav
 - `node _qa/intro.cjs [reduced]` — opening aperture frames
 - `node _qa/record.cjs [url] [headed]` — full scroll journey video to `_qa/out/journey.webm` (headed = fps sampling only)
+- `node _qa/journey.cjs [url]` — choreographed review film: load to end of ch5 with sound on, interactions, 1920x1080 to `_qa/out/video/`
 - `node _qa/perf.cjs` — headed fps per chapter at 1920x1080 @2x
 - `node _qa/ch3video.cjs` — chapter 03 recording (02 → 03 → 04 and back, with the paradox pointer move) to `_qa/out/video/`
 - `node _qa/drift.cjs` — rapid random scrolling must return chapter 03 to a pixel-identical pose

@@ -92,9 +92,7 @@ void main(){
   vec2 pr = p + lensOff;
   vec3 refr;
   float wt = 1.0 - s4;
-  refr.r = composition(pr + off * 1.0, wt).r;
-  refr.g = composition(pr + off * 1.035, wt).g;
-  refr.b = composition(pr + off * 1.07, wt).b;
+  refr = composition(pr + off, wt);
   vec3 N = normalize(vec3(-g * 0.6, 1.0));
   vec3 V = normalize(vec3(-p * 0.18, 1.0));
   vec3 R = reflect(-V, N);

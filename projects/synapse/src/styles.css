@@ -386,6 +386,21 @@ body.intro-hold .l-perception .mask > span {
 .l-dimensions {
   color: var(--ink);
 }
+.l-dimensions::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(52deg, rgba(6, 6, 10, 0.5) 0%, rgba(6, 6, 10, 0.22) 26%, rgba(6, 6, 10, 0) 55%);
+  opacity: 0;
+  transition: opacity 1s var(--ease) 0.2s;
+}
+.l-dimensions.is-on::before {
+  opacity: 1;
+}
+.l-dimensions .dim-line {
+  color: var(--pearl);
+  text-shadow: 0 1px 26px rgba(6, 6, 10, 0.35);
+}
 .dim-stack {
   position: absolute;
   left: var(--pad);
@@ -732,6 +747,16 @@ body.intro-hold .l-perception .mask > span {
 .case-next:hover {
   background: var(--ink);
   color: var(--porcelain);
+}
+.about-panel {
+  width: min(680px, 100%);
+}
+.about-panel a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.about-panel .case-body h3:first-child {
+  margin-top: 0;
 }
 
 /* fallback */

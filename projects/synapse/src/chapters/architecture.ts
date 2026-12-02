@@ -280,15 +280,36 @@ export class Architecture {
   constructor(renderer: WebGLRenderer, mobile: boolean) {
     renderer.shadowMap.enabled = true
     renderer.shadowMap.type = PCFShadowMap
-    const bg = new Color('#d9d6d0')
-    this.scene.background = bg
-    this.fog = new Fog(bg, 260, 700)
+    const bg = new Color('#e6e1d7')
+    this.fog = new Fog(bg, 210, 640)
     this.scene.fog = this.fog
+    // gradient sky: warm horizon into a cooler, deeper zenith — the darker
+    // sky is what makes the porcelain mass read as sunlit architecture
+    const sky = new Mesh(
+      new SphereGeometry(820, 24, 16),
+      new ShaderMaterial({
+        side: 1,
+        depthWrite: false,
+        fog: false,
+        vertexShader: 'varying vec3 vW; void main(){ vW = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+        fragmentShader: `varying vec3 vW;
+          void main(){
+            float h = clamp(normalize(vW).y, 0.0, 1.0);
+            vec3 hor = vec3(0.93, 0.905, 0.865);
+            vec3 zen = vec3(0.62, 0.66, 0.72);
+            vec3 c = mix(hor, zen, pow(smoothstep(0.0, 0.55, h), 0.8));
+            gl_FragColor = vec4(c, 1.0);
+          }`,
+      }),
+    )
+    sky.frustumCulled = false
+    sky.renderOrder = -1
+    this.scene.add(sky)
     const pm = new PMREMGenerator(renderer)
     this.scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture
-    this.scene.environmentIntensity = 0.35
+    this.scene.environmentIntensity = 0.26
 
-    this.key = new DirectionalLight(0xfff6ea, 3.4)
+    this.key = new DirectionalLight(0xfff2e2, 3.7)
     this.key.castShadow = true
     const sc = this.key.shadow.camera
     sc.left = -90
@@ -300,7 +321,7 @@ export class Architecture {
     this.key.shadow.mapSize.set(mobile ? 1024 : 2048, mobile ? 1024 : 2048)
     this.key.shadow.bias = -0.0004
     this.key.shadow.normalBias = 0.08
-    this.scene.add(this.key, this.key.target, new HemisphereLight(0xf4f1ea, 0x8f8a82, 0.75))
+    this.scene.add(this.key, this.key.target, new HemisphereLight(0xe8ecf4, 0x7a736a, 0.42))
 
     const M = {
       concrete: concrete('#e9e4da'),
@@ -333,9 +354,10 @@ export class Architecture {
       return p
     }
 
-    // --- plinth -----------------------------------------------------------
+    // --- ground: an endless scored plane, darker than the building so the
+    // monument pops and the horizon reads as landscape, not a tabletop ------
     const plinth = new Group()
-    plinth.add(mesh(box(150, 4, 110, 16, -2, 8), M.concrete))
+    plinth.add(mesh(box(900, 4, 900, 0, -2, 0), concrete('#c3bcaf', 0.94, 0.5)))
     this.scene.add(plinth)
 
     // --- shell: front (gallery) wall, back, left, roof -------------------
@@ -539,9 +561,9 @@ export class Architecture {
 
     const front = new Vector3(0, EYE_Y, WALL_Z)
     this.camKeys = [
-      { u: 0, p: new Vector3(96, 36, 128), t: new Vector3(2, 21, 0), fov: 25 },
-      { u: 0.15, p: new Vector3(122, 40, 106), t: new Vector3(8, 19, 0), fov: 25 },
-      { u: 0.3, p: new Vector3(138, 64, 92), t: new Vector3(22, 13, 0), fov: 27 },
+      { u: 0, p: new Vector3(88, 24, 132), t: new Vector3(0, 25, 0), fov: 27 },
+      { u: 0.15, p: new Vector3(118, 30, 108), t: new Vector3(8, 23, 0), fov: 26 },
+      { u: 0.3, p: new Vector3(138, 58, 92), t: new Vector3(22, 14, 0), fov: 27 },
       { u: 0.36, p: new Vector3(126, 108, 124), t: new Vector3(12, 30, 0), fov: 20 },
       { u: 0.46, p: this.c3.clone(), t: this.c3t.clone(), fov: 13 },
       { u: 0.61, p: this.c3.clone(), t: this.c3t.clone(), fov: 13 },
@@ -631,7 +653,7 @@ export class Architecture {
     cam.updateMatrixWorld()
 
     const g = smoothstep(0.62, 0.85, u)
-    const lightDir = new Vector3(-0.5, 0.75, 0.45)
+    const lightDir = new Vector3(-0.62, 0.58, 0.44)
       .lerp(new Vector3(-0.78, 0.55, 0.3), smoothstep(0.36, 0.46, u) * (1 - g))
       .lerp(new Vector3(-0.55, 0.6, 0.58), g)
       .normalize()
